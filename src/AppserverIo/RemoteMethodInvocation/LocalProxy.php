@@ -128,7 +128,7 @@ class LocalProxy implements RemoteObjectInterface
     {
 
         // invoke the method on the session bean
-        $response = call_user_func_array(array($this->sessionBean, $method), $params);
+        $response = call_user_func_array(array($this->sessionBean, $method), array_values($params));
 
         // initialize the flag to mark the instance to be re-attached
         $attach = true;

@@ -189,7 +189,7 @@ class ContextSession extends HashMap implements SessionInterface
             $responses[$key] = $connection->send($remoteMethod);
 
             // check if a proxy has been returned
-            if (method_exists($responses[$key], 'setSession')) {
+            if (is_object($responses[$key]) && method_exists($responses[$key], 'setSession')) {
                 $responses[$key]->setSession($this);
             }
         }

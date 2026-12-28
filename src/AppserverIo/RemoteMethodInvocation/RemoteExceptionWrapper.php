@@ -77,9 +77,9 @@ class RemoteExceptionWrapper implements \Serializable
     /**
      * Initializes the wrapper with the data from the passed exception.
      *
-     * @param \Exception $e The exception we want to wrap
+     * @param \Throwable $e The exception we want to wrap
      */
-    public function __construct(\Exception $e)
+    public function __construct(\Throwable $e)
     {
         // initialize the wrapper with the exception's data
         $this->type = get_class($e);
@@ -94,11 +94,11 @@ class RemoteExceptionWrapper implements \Serializable
      * Factory method to create a new wrapper instance from the
      * passed exception data.
      *
-     * @param \Exception $e The exception to wrap
+     * @param \Throwable $e The exception to wrap
      *
      * @return \AppserverIo\RemoteMethodInvocation\RemoteExceptionWrapper The wrapper instance
      */
-    public function factory(\Exception $e)
+    public static function factory(\Throwable $e)
     {
         return new RemoteExceptionWrapper($e);
     }
@@ -139,5 +139,27 @@ class RemoteExceptionWrapper implements \Serializable
     public function toException()
     {
         return new $this->type($this->message, $this->code);
+    }
+
+    /**
+     * Used by serialize() since PHP 7.4 instead of the methods of \Serializable.
+     *
+     * @return array The data to be serialized
+     */
+    public function __serialize(): array
+    {
+        return array($this->serialize());
+    }
+
+    /**
+     * Used by unserialize() since PHP 7.4 instead of the methods of \Serializable.
+     *
+     * @param array $data The data returned by __serialize()
+     *
+     * @return void
+     */
+    public function __unserialize(array $data): void
+    {
+        $this->unserialize($data[0]);
     }
 }

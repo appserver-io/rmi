@@ -29,7 +29,7 @@ namespace AppserverIo\RemoteMethodInvocation;
  * @link      https://github.com/appserver-io/rmi
  * @link      http://www.appserver.io
  */
-class RemoteMethodCallTest extends \PHPUnit_Framework_TestCase
+class RemoteMethodCallTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -51,7 +51,7 @@ class RemoteMethodCallTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->remoteMethodCall = new RemoteMethodCall(__CLASS__, RemoteMethodCallTest::METHOD_NAME);
     }

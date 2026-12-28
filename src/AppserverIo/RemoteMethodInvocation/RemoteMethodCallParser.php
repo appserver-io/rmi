@@ -70,11 +70,11 @@ class RemoteMethodCallParser
         switch ($remoteMethod) {
 
             case RemoteMethodProtocol::REMOTE_METHOD_INVOKE:
-                return (integer) $contentLength;
+                return (int) $contentLength;
                 break;
 
             case RemoteMethodProtocol::REMOTE_METHOD_RESULT:
-                return (integer) $contentLength;
+                return (int) $contentLength;
                 break;
 
             default:

@@ -29,7 +29,7 @@ namespace AppserverIo\RemoteMethodInvocation;
  * @link      https://github.com/appserver-io/rmi
  * @link      http://www.appserver.io
  */
-class RemoteContextConnectionTest extends \PHPUnit_Framework_TestCase
+class RemoteContextConnectionTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -65,7 +65,7 @@ class RemoteContextConnectionTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->contextConnection = new RemoteContextConnection();
     }
