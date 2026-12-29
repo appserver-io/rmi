@@ -4,9 +4,7 @@
 [![Latest Stable Version](https://img.shields.io/packagist/v/appserver-io/rmi.svg?style=flat-square)](https://packagist.org/packages/appserver-io/rmi) 
  [![Total Downloads](https://img.shields.io/packagist/dt/appserver-io/rmi.svg?style=flat-square)](https://packagist.org/packages/appserver-io/rmi)
  [![License](https://img.shields.io/packagist/l/appserver-io/rmi.svg?style=flat-square)](https://packagist.org/packages/appserver-io/rmi)
- [![Build Status](https://img.shields.io/travis/appserver-io/rmi/master.svg?style=flat-square)](http://travis-ci.org/appserver-io/rmi)
- [![Scrutinizer Code Quality](https://img.shields.io/scrutinizer/g/appserver-io/rmi/master.svg?style=flat-square)](https://scrutinizer-ci.com/g/appserver-io/rmi/?branch=master)
- [![Code Coverage](https://img.shields.io/scrutinizer/coverage/g/appserver-io/rmi/master.svg?style=flat-square)](https://scrutinizer-ci.com/g/appserver-io/rmi/?branch=master)
+ [![Tests](https://github.com/appserver-io/rmi/actions/workflows/tests.yml/badge.svg)](https://github.com/appserver-io/rmi/actions/workflows/tests.yml)
 
 ## Introduction
 
