@@ -32,7 +32,7 @@ use AppserverIo\Psr\EnterpriseBeans\BeanContextInterface;
  * @link      https://github.com/appserver-io/rmi
  * @link      http://www.appserver.io
  */
-class LocalContextConnectionTest extends \PHPUnit_Framework_TestCase
+class LocalContextConnectionTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -47,7 +47,7 @@ class LocalContextConnectionTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->contextConnection = new LocalContextConnection();
     }
@@ -65,7 +65,7 @@ class LocalContextConnectionTest extends \PHPUnit_Framework_TestCase
 
         // create a application mock
         $mockApplication = $this->getMockBuilder($interface)
-                                ->setMethods(get_class_methods($interface))
+                                ->onlyMethods(get_class_methods($interface))
                                 ->getMock();
 
         // test setter/getter for the application
@@ -83,7 +83,7 @@ class LocalContextConnectionTest extends \PHPUnit_Framework_TestCase
 
         // create a mock collection
         $mockCollection = $this->getMockBuilder($interface = 'AppserverIo\Collections\CollectionInterface')
-                               ->setMethods(get_class_methods($interface))
+                               ->onlyMethods(get_class_methods($interface))
                                ->getMock();
 
         // test setter/getter for the session collection
@@ -101,7 +101,7 @@ class LocalContextConnectionTest extends \PHPUnit_Framework_TestCase
 
         // create a mock collection
         $mockCollection = $this->getMockBuilder($interface = 'AppserverIo\Collections\ArrayList')
-            ->setMethods(get_class_methods($interface))
+            ->onlyMethods(get_class_methods($interface))
             ->getMock();
 
         // expects one call on add() method
@@ -129,7 +129,7 @@ class LocalContextConnectionTest extends \PHPUnit_Framework_TestCase
 
         // create a mock remote method
         $mockRemoteMethod = $this->getMockBuilder($interface = 'AppserverIo\RemoteMethodInvocation\RemoteMethodInterface')
-                                 ->setMethods(get_class_methods($interface))
+                                 ->onlyMethods(get_class_methods($interface))
                                  ->getMock();
 
         // create an ArrayList with the mock sessions
@@ -138,7 +138,7 @@ class LocalContextConnectionTest extends \PHPUnit_Framework_TestCase
 
         // initialize the mock bean manager
         $mockBeanManager = $this->getMockBuilder($beanContextInterface = 'AppserverIo\RemoteMethodInvocation\BeanContextWithInvokeInterface')
-                                ->setMethods(get_class_methods($beanContextInterface))
+                                ->onlyMethods(get_class_methods($beanContextInterface))
                                 ->getMock();
 
         // mock the invoke() method
@@ -148,7 +148,7 @@ class LocalContextConnectionTest extends \PHPUnit_Framework_TestCase
 
         // initialize the mock application
         $mockApplication = $this->getMockBuilder($applicationInterface = 'AppserverIo\RemoteMethodInvocation\ApplicationAndNamingDirectoryAwareInterface')
-                                ->setMethods(get_class_methods($applicationInterface))
+                                ->onlyMethods(get_class_methods($applicationInterface))
                                 ->getMock();
 
         // mock the search method

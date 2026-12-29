@@ -32,7 +32,7 @@ use AppserverIo\Psr\EnterpriseBeans\Description\SessionBeanDescriptorInterface;
  * @link      https://github.com/appserver-io/rmi
  * @link      http://www.appserver.io
  */
-class LocalProxyTest extends \PHPUnit_Framework_TestCase implements DescriptorInterface
+class LocalProxyTest extends \PHPUnit\Framework\TestCase implements DescriptorInterface
 {
 
     /**
@@ -54,17 +54,17 @@ class LocalProxyTest extends \PHPUnit_Framework_TestCase implements DescriptorIn
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
 
         // initialize a mock bean manager instance
         $mockBeanManager = $this->getMockBuilder(BeanContextWithAttachInterface::class)
-                                ->setMethods(get_class_methods(BeanContextWithAttachInterface::class))
+                                ->onlyMethods(get_class_methods(BeanContextWithAttachInterface::class))
                                 ->getMock();
 
         // initialize a mock session bean descriptor instance
         $mockSessionBeanDescriptor = $this->getMockBuilder(SessionBeanDescriptorInterface::class)
-                                          ->setMethods(get_class_methods(SessionBeanDescriptorInterface::class))
+                                          ->onlyMethods(get_class_methods(SessionBeanDescriptorInterface::class))
                                           ->getMock();
 
         // initialize the local proxy instance
@@ -119,21 +119,21 @@ class LocalProxyTest extends \PHPUnit_Framework_TestCase implements DescriptorIn
      * Invokes the not implemented __setSession() method and catches the exception.
      *
      * @return void
-     * @expectedException \Exception
      */
     public function testSetSession()
     {
-        $this->localProxy->__setSession($this->getMock(SessionInterface::class));
+        $this->expectException(\Exception::class);
+        $this->localProxy->__setSession($this->getMockBuilder(SessionInterface::class)->getMock());
     }
 
     /**
      * Invokes the not implemented __getSession() method and catches the exception.
      *
      * @return void
-     * @expectedException \Exception
      */
     public function testGetSession()
     {
+        $this->expectException(\Exception::class);
         $this->localProxy->__getSession();
     }
 }
